@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Student Grading System (C) Project</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<body class="light">
+<header class="site-header">
+    <nav class="nav">
+        <button id="sidebar-toggle" class="nav-toggle-btn" aria-label="Open sidebar menu">
+            <i class="bi bi-window-sidebar"></i>
+        </button>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+            <i class="bi bi-brightness-high" id="theme-icon"></i>
+        </button>
+        </nav>
+</header>
+
+<div id="sidebar-menu" class="sidebar-menu">
+    <button id="close-sidebar" class="close-btn" aria-label="Close sidebar menu">&times;</button>
+    <div class="sidebar-links">
+        <a href="index.html" class="nav-glow-link"><i class="bi bi-house-fill nav-icon"></i><strong>Home</strong></a>
+        <a href="about.html" class="nav-glow-link"><i class="bi bi-file-earmark-person-fill nav-icon"></i><strong>About Me</strong></a>
+        <a href="projects.html" class="nav-glow-link"><i class="bi bi-folder-fill nav-icon"></i><strong>Projects</strong></a>
+        <a href="contacts.html" class="nav-glow-link"><i class="bi bi-envelope-at-fill nav-icon"></i><strong>Contacts</strong></a>
+    </div>
+</div>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+<main class="container project-page">
+<h2><i class="bi bi-code-slash"></i>&nbsp;Student Grading System</h2>
+<p>This was our final project of our classmates during 1st Semester. It is a program made by C programming language were student's grade are being calculated. click run to see how the output works.</p>
+
+
+<label><strong>Input</strong></label>
+<textarea id="c-code" class="code-box">#include <stdio.h>
+#include <string.h>
+
+struct Student {
+    char name[50];
+    int marks[5];
+    int total;
+    float average;
+    char grade;
+};
+
+char calculateGrade(float avg) {
+    if (avg >= 90) return 'A';
+    else if (avg >= 80) return 'B';
+    else if (avg >= 70) return 'C';
+    else if (avg >= 60) return 'D';
+    else return 'F';
+}
+
+int main() {
+    int n, i, j;
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    struct Student students[n];
+
+    for (i = 0; i < n; i++) {
+        printf("\nEnter name of student %d: ", i+1);
+        scanf("%s", students[i].name);
+
+        students[i].total = 0;
+        for (j = 0; j < 5; j++) {
+            printf("Enter marks for subject %d: ", j+1);
+            scanf("%d", &students[i].marks[j]);
+            students[i].total += students[i].marks[j];
+        }
+
+        students[i].average = students[i].total / 5.0;
+        students[i].grade = calculateGrade(students[i].average);
+    }
+
+    printf("\n===== Student Results =====\n");
+    printf("%-15s %-10s %-10s %-10s\n", "Name", "Total", "Average", "Grade");
+
+    for (i = 0; i < n; i++) {
+        printf("%-15s %-10d %-10.2f %-10c\n",
+               students[i].name,
+               students[i].total,
+               students[i].average,
+               students[i].grade);
+    }
+
+    return 0;
+}</textarea>
+
+<strong>Output:</strong>
+<button id="run-c" class="btn">Run</button>
+<p>
+<textarea id="c-output" class="output-box" rows="15" placeholder="Click Run to Start the Program"></textarea>
+</main>
+
+
+<footer class="site-footer">
+<p>&copy; <span id="year6"></span> | Ralph Navidad. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

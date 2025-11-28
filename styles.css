@@ -1,0 +1,727 @@
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  /* Define colors for light theme */
+  --text-color-light: #333;
+  --background-color-light: #f4f4f9;
+  --header-background-light: #fff;
+  --card-background-light: #ffffff;
+  --link-hover-light: #975107; /* Light theme link hover color */
+
+  /* Define colors for dark theme */
+  --text-color-dark: #e0e0e0;
+  --background-color-dark: #121212;
+  --header-background-dark: #1f1f1f;
+  --card-background-dark: #2c2c2c;
+  --link-hover-dark: #ffc46d; /* Dark theme link hover color */
+
+  /* Accent Color (Common to both) */
+  --accent: #da9825; /* A golden/orange accent */
+  --accent-rgb: 218, 152, 37; /* RGB equivalent for transparent colors */
+
+  /* Initial values, will be overridden by .light or .dark body class */
+  --text-color: var(--text-color-light);
+  --background-color: var(--background-color-light);
+  --header-background: var(--header-background-light);
+  --card-background: var(--card-background-light);
+  --link-hover-color: var(--link-hover-light);
+
+  /* New: Glow Effect */
+  --glow-color: #f7a925;
+}
+
+/* Base styles */
+body {
+  /* Change 1: Set Work Sans as the primary font */
+  font-family: 'Work Sans', sans-serif; 
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s, color 0.3s;
+  line-height: 1.6;
+}
+
+/* Light Mode */
+body.light {
+  --text-color: var(--text-color-light);
+  --background-color: rgb(181 126 28 / 45%);
+  --header-background: #f1c984;
+  --card-background: #ebb354;
+  --link-hover-color: var(--link-hover-light); /* Set hover color for light mode */
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+/* Dark Mode */
+body.dark {
+  --text-color: var(--text-color-dark);
+  --background-color: #040423;
+  --header-background: #1c0a3b;
+  --card-background: #301c77;
+  --link-hover-color: var(--link-hover-dark); /* Set hover color for dark mode */
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+/* Links */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  /* Dynamic variable for hover color */
+  color: var(--link-hover-color); 
+}
+
+/* Header and Navigation */
+.site-header {
+  background: var(--header-background);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  /* Change 1: Set position to fixed */
+  position: fixed; 
+  top: 0;
+  width: 100%; /* Important for fixed position */
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  /* Change 2: Use space-between to push buttons to edges */
+  justify-content: space-between; 
+  align-items: center;
+  padding: 0.75rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Site Logo in Header (New) */
+.site-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent); /* Use accent color for prominence */
+}
+
+
+/* ------------------------------------- */
+/* Sidebar Styles */
+/* ------------------------------------- */
+
+.nav-toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.75rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.nav-toggle-btn:hover {
+    background-color: rgba(var(--accent-rgb), 0.1);
+}
+
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    /* Use 'transform' for better performance and guaranteed hiding */
+    left: 0; 
+    transform: translateX(-100%); /* Completely hidden */
+    width: 250px;
+    height: 100%;
+    background: var(--header-background);
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    transition: transform 0.3s ease-in-out; /* Transition 'transform' */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-menu.open {
+    /* Slide it in from the left */
+    transform: translateX(0); /* Visible state */
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none; /* Hidden by default */
+}
+
+.sidebar-menu .close-btn {
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 2rem;
+    cursor: pointer;
+    margin-bottom: 20px;
+    padding: 0 10px;
+    line-height: 1;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sidebar-links a {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    border-radius: 4px;
+}
+
+/* Style for icons in the sidebar links to add space */
+.sidebar-links a .nav-icon {
+    margin-right: 8px; /* Adjust this value for more or less space */
+    font-size: 1.1em; /* Make icons slightly larger for visibility */
+}
+
+/* Link Glow Effect (applies to sidebar links) */
+.nav-glow-link {
+    color: var(--text-color);
+    text-decoration: none;
+    position: relative;
+    transition: all 0.2s ease-in-out; /* Transition all properties */
+    padding: 10px 15px; /* Add padding for a button-like area */
+    display: block;
+    margin: 0 -15px; /* Adjust margin to fit content */
+}
+
+.nav-glow-link:hover {
+    color: var(--glow-color); /* Keep color change for feedback */
+    /* Use box-shadow for a glow effect around the link/button area */
+    box-shadow: 0 0 10px rgba(var(--glow-color), 0.7); 
+    background-color: rgba(var(--glow-color), 0.05); /* Slight background fill */
+    text-shadow: none; 
+}
+
+
+/* ------------------------------------- */
+/* Theme Toggle Button (Static Position) */
+/* ------------------------------------- */
+.theme-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: var(--accent);
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.theme-btn:hover {
+  background-color: rgba(var(--accent-rgb), 0.1);
+}
+
+/* Main Content Layout */
+.container {
+  /* Added margin-top to offset fixed header height (approx 70px) */
+  margin-top: 5.5rem; 
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
+}
+
+/* Profile (Hero) Section */
+.profile {
+  display: flex; /* <-- FIX: Ensures flexbox properties work correctly */
+  /* Increased gap for spacing */
+  gap: 4rem; 
+  align-items: center;
+  flex-direction: row-reverse;
+  /* Increased overall padding for 'cheap' feeling fix */
+  padding: 4rem 0; 
+}
+
+/* Profile Picture (Enlarged) */
+.profile-pic {
+  /* Increased size from 140px to 220px */
+  width: 220px; 
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  /* Enhanced glow for prominence */
+  box-shadow: 0 0 25px 5px rgba(218,152,37,0.55); 
+  flex-shrink: 0; 
+}
+
+.intro {
+    flex-grow: 1; 
+}
+
+/* New Home Page Specific Styles */
+.hero-section {
+    /* Adjusted padding above, set in .profile */
+    padding-top: 4rem; 
+    padding-bottom: 2rem;
+}
+
+/* The main header (was h1) is now more descriptive */
+.landing-header {
+    margin: 0 0 0.75rem; /* Increased margin bottom */
+    font-size: 2.25rem; 
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.tagline {
+    font-size: 1.8rem; /* Increased size for impact */
+    font-weight: 300;
+    margin: 0.5rem 0 1.5rem;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+
+.sub-text {
+    max-width: 600px;
+    margin-bottom: 2.5rem; /* Increased margin before CTA */
+    font-size: 1.1rem; /* Slightly larger body text */
+}
+
+/* Call to Action Group */
+.cta-group {
+    display: flex;
+    gap: 1.25rem; /* Increased gap */
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Separator Line */
+.section-divider {
+    border: 0;
+    height: 1px;
+    /* Increased margin for better separation */
+    margin: 4rem 0; 
+    background: rgba(0, 0, 0, 0.1);
+}
+body.dark .section-divider {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: auto;
+  padding: 1.5rem 0; /* Increased padding */
+  text-align: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.dark .site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* About page education cards */
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.edu-card {
+  padding: 1rem;
+  border-radius: 12px;
+  background: var(--card-background);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+body.dark .edu-card {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.edu-card.highlight {
+  box-shadow: 0 0 18px 6px #d9ff08a1;
+  border-radius: 12px;
+}
+
+/* MODIFICATION FOR DARK MODE GLOW */
+body.dark .edu-card.highlight {
+    /* Use accent color for a golden glow in dark mode */
+    box-shadow: 0 0 20px 8px rgb(74 20 179 / 53%); 
+}
+/* END MODIFICATION */
+
+/* New: About Page enhancements (Unchanged) */
+.about .section-title {
+    margin-bottom: 2rem;
+    color: var(--accent);
+}
+
+.about .section-subtitle {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem; /* Increased gap for visual space */
+    padding: 1rem 0;
+}
+
+.skill-tag {
+    background: var(--accent);
+    color: var(--background-color-dark); /* Dark text on the golden accent */
+    padding: 0.6rem 1.2rem; /* Increased padding */
+    border-radius: 8px; /* Slightly larger radius */
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+/* --- Adjustments for Icon Size and Spacing (Added to styles.css) --- */
+
+.explore-section .skills-grid .skill-tag i {
+    /* Increase icon size */
+    font-size: 1.5em; /* You can adjust this value (e.g., 1.2em, 2em) */
+    margin-right: 5px; /* Spacing between the icon and the text */
+    vertical-align: middle;
+}
+
+.explore-section .skills-grid .skill-tag {
+    /* Increase spacing between skill tags */
+    margin: 8px; /* Adjust vertical and horizontal margin */
+    padding: 8px 15px; /* Add internal padding for a bigger tag button look */
+    display: inline-flex; /* Ensures the icon and text stay together */
+    align-items: center; /* Vertically centers the icon and text */
+}
+
+/* ------------------------------------------------------------------ */
+
+
+.personal-summary, .interests-section {
+    padding: 1rem 0;
+}
+
+
+/* Projects grid (Unchanged) */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  display: block;
+  padding: 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: var(--card-background);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.dark .project-card {
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(218,152,37,0.25);
+}
+
+/* project page code boxes (Unchanged) */
+.code-box {
+  width: 100%;
+  height: 830px;
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-family: monospace;
+  resize: vertical;
+  background-color: #000000;
+  color: #7cff08;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.dark .code-box {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.output-box {
+  width: 100%;
+  min-height: 140px;
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: #000000;
+  color: #7cff08;
+  white-space: pre-wrap;
+  font-family: monospace;
+}
+
+.btn {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.5rem; /* Increased padding */
+  background-color: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  font-weight: 600; /* Added weight */
+}
+
+.btn:hover {
+  background-color: #f7a925;
+  transform: translateY(-1px);
+}
+
+/* New Secondary Button Style */
+.secondary-cta {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--accent);
+    padding: 0.75rem 1.5rem;
+}
+
+.secondary-cta:hover {
+    background-color: rgba(var(--accent-rgb), 0.1); 
+    color: var(--accent);
+}
+
+/* Contact Form Styles (Unchanged) */
+.fs-form {
+  display: grid;
+  row-gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--card-background);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  margin-bottom: 2rem;
+}
+
+body.dark .fs-form {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.fs-field {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5rem;
+}
+
+.fs-label {
+  color: var(--text-color);
+  display: block;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.fs-description {
+  color: var(--text-color);
+  opacity: 0.7;
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.fs-button-group {
+  display: flex;
+  flex-direction: row-reverse;
+  column-gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.fs-button {
+  background-color: #da9825;
+  color: #473306;
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  transition: background-color 0.2s, transform 0.1s;
+  width: auto;
+}
+
+.fs-button:hover {
+  background-color: #f7a925;
+  transform: translateY(-1px);
+}
+
+.fs-button:focus-visible {
+  outline: 4px solid var(--glow-color);
+  outline-offset: 2px;
+}
+
+.fs-input,
+.fs-textarea {
+  /* --- FIX START --- */
+  /* This ensures the input/textarea uses the 'Work Sans' font from the body */
+  font-family: inherit; 
+  /* --- FIX END --- */
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+body.dark .fs-input,
+body.dark .fs-textarea {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: var(--header-background);
+}
+
+.fs-input {
+    height: 3rem;
+}
+
+.fs-textarea {
+  min-height: 120px;
+  resize: vertical;
+  padding: 0.5rem 0.75rem;
+}
+
+.fs-input:focus-visible,
+.fs-textarea:focus-visible {
+  border-color: var(--accent);
+}
+
+
+/* Title for separation between form and grid (Unchanged) */
+.contact-subtitle {
+    text-align: center;
+    color: var(--accent);
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+
+/* Contact page grid and cards (Unchanged) */
+.contact-intro {
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.contact-item {
+    display: block;
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card-background);
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.dark .contact-item {
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.contact-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(218,152,37,0.2);
+}
+
+.contact-item h3 {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1.1rem;
+}
+
+.contact-icon {
+    font-size: 2.5rem;
+    color: var(--accent);
+}
+
+.more-about-me {
+    margin-top: 3rem;
+    text-align: center;
+}
+.contact-item p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+
+/* Responsiveness */
+@media (max-width: 800px) {
+    /* Adjust profile image size on slightly smaller screens */
+    .profile-pic {
+        width: 180px; 
+        height: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+  .profile {
+    /* Profile pic on top for mobile */
+    flex-direction: column; 
+    text-align: center;
+    padding: 2rem 0; /* Reduced padding on mobile */
+    gap: 2rem;
+  }
+  .profile-pic {
+    width: 160px; /* Reduced size further for small screens */
+    height: 160px;
+  }
+  /* ... other mobile styles ... */
+}
+
+/* --- Fix for form status font/style --- */
+#form-status {
+    /* Use !important to ensure this style overrides any default or hidden styles */
+    font-family: 'Work Sans', sans-serif !important; 
+    color: var(--text-color) !important; 
+    font-weight: bold !important; 
+}
+
+/*
+ * FIX: Override browser's default autofill background color.
+ * The 'shadow hack' is used because browsers often block direct background-color
+ * on :-webkit-autofill.
+ */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  /* The target background color: your desired dark header color */
+  background-color: #1c0a3b !important;
+  
+  /* Use box-shadow to cover the browser's autofill background.
+     The shadow must be large, solid, and use the desired background color. */
+  -webkit-box-shadow: 0 0 0 1000px #1c0a3b inset !important;
+  box-shadow: 0 0 0 1000px #1c0a3b inset !important;
+
+  /* Keep the text color readable in the new dark background */
+  -webkit-text-fill-color: var(--text-color-dark) !important; 
+  caret-color: var(--text-color-dark) !important;
+}
+
+/* Ensure the fix only applies when the body is in dark mode
+   and the input is autofilled/focused/hovered, adjusting the text color. */
+body.dark input:-webkit-autofill:hover,
+body.dark input:-webkit-autofill:focus,
+body.dark input:-webkit-autofill:active  {
+    -webkit-text-fill-color: var(--text-color-dark) !important;
+    caret-color: var(--text-color-dark) !important;
+}

@@ -1,0 +1,64 @@
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Homepage Portfolio</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+<body class="light">
+
+<header class="site-header">
+    <nav class="nav">
+        <button id="sidebar-toggle" class="nav-toggle-btn" aria-label="Open sidebar menu">
+            <i class="bi bi-window-sidebar"></i>
+        </button>
+        <span class="site-logo">Ralph N.</span>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
+            <i class="bi bi-brightness-high" id="theme-icon"></i>
+        </button>
+        </nav>
+</header>
+
+<div id="sidebar-menu" class="sidebar-menu">
+    <button id="close-sidebar" class="close-btn" aria-label="Close sidebar menu">&times;</button>
+    <div class="sidebar-links">
+        <a href="index.html" class="nav-glow-link"><i class="bi bi-house-fill nav-icon"></i><strong>Home</strong></a>
+        <a href="about.html" class="nav-glow-link"><i class="bi bi-file-earmark-person-fill nav-icon"></i><strong>About Me</strong></a>
+        <a href="projects.html" class="nav-glow-link"><i class="bi bi-folder-fill nav-icon"></i><strong>Projects</strong></a>
+        <a href="contacts.html" class="nav-glow-link"><i class="bi bi-envelope-at-fill nav-icon"></i><strong>Contacts</strong></a>
+    </div>
+</div>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+
+<main class="container home">
+
+    <section class="profile hero-section">
+        <div class="intro">
+            <h1 class="landing-header">Ralph Navidad</h1>
+            <p>
+                Currently pursuing my BSIT degree under the College of Computer and Information's Technology, I enjoy transforming concepts into interactive, real‑world projects through programming and design.
+            </p>
+
+            <div class="cta-group">
+                <a href="projects.html" class="btn primary-cta">
+                    <i class="bi bi-grid-fill"></i> View Projects
+                </a>
+                <a href="about.html" class="btn secondary-cta">
+                    <i class="bi bi-person-bounding-box"></i> Learn About Me
+                </a>
+            </div>
+        </div>
+        <img src="Ralph_pic.jpg" alt="Ralph Navidad Profile Picture" class="profile-pic">
+    </section>
+</main>
+
+
+<footer class="site-footer">
+<p>&copy; <span id="year"></span> | Ralph Navidad. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
